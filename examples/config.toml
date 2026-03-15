@@ -1,0 +1,33 @@
+[defaults]
+# SSH username — leave empty to use the current OS user
+username = ""
+
+# Path to SSH private key file. Set to "" to disable key-file auth.
+key_file = "~/.ssh/id_rsa"
+
+# Use the running SSH agent for authentication (recommended)
+use_agent = true
+
+# Connection timeout in seconds (establishing the TCP+SSH handshake)
+timeout = 10
+
+# Per-command timeout in seconds (how long a single remote command may run)
+command_timeout = 60
+
+# Maximum number of simultaneous SSH connections
+max_connections = 50
+
+# Number of retry attempts on connection failure (reserved for future use)
+retry_attempts = 3
+
+# Default inventory file location
+inventory_path = "~/.runner/inventory.yaml"
+
+# Enable JSON run history
+history_enabled = true
+
+# Directory where run history JSON files are stored
+history_path = "~/.runner/history"
+
+# Default SSH port when not specified in inventory
+default_port = 22

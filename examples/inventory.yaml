@@ -1,0 +1,83 @@
+# Runner inventory file
+# ----------------------
+# Hosts are organised into named groups. Each group can declare:
+#   hosts  - list of hostnames or IPs
+#   tags   - labels used to select hosts across groups
+#   vars   - connection variables (ssh_user, ssh_port, jump_host)
+#
+# Select hosts at run time with:
+#   --group web          # all hosts in the "web" group
+#   --tag production     # all hosts that carry the "production" tag
+#   --regex 'web0[12]'   # hosts whose name matches the regex
+#   --targets web01.example.com,web02.example.com   # explicit list
+
+groups:
+
+  # --------------------------------------------------------------------------
+  # Web tier — three nginx front-ends in production
+  # --------------------------------------------------------------------------
+  web:
+    hosts:
+      - web01.example.com
+      - web02.example.com
+      - web03.example.com
+    tags:
+      - production
+      - nginx
+    vars:
+      ssh_user: deploy
+      ssh_port: 22
+
+  # --------------------------------------------------------------------------
+  # Database tier — two PostgreSQL primaries in production
+  # --------------------------------------------------------------------------
+  db:
+    hosts:
+      - db01.example.com
+      - db02.example.com
+    tags:
+      - production
+      - postgres
+    vars:
+      ssh_user: postgres
+      ssh_port: 22
+
+  # --------------------------------------------------------------------------
+  # Staging environment — mirrors the web tier
+  # --------------------------------------------------------------------------
+  staging:
+    hosts:
+      - stage01.example.com
+      - stage02.example.com
+    tags:
+      - staging
+    vars:
+      ssh_user: deploy
+      ssh_port: 22
+
+  # --------------------------------------------------------------------------
+  # Bastion / jump host — reachable directly from the internet.
+  # Production hosts behind the bastion can reference it via jump_host.
+  # --------------------------------------------------------------------------
+  bastion:
+    hosts:
+      - bastion.example.com
+    tags:
+      - infrastructure
+    vars:
+      ssh_user: ec2-user
+      ssh_port: 22
+
+  # --------------------------------------------------------------------------
+  # Example: hosts accessed through the bastion jump host
+  # Uncomment and adjust if your internal hosts require tunnelling.
+  # --------------------------------------------------------------------------
+  # internal:
+  #   hosts:
+  #     - internal01.corp.example.com
+  #     - internal02.corp.example.com
+  #   tags:
+  #     - internal
+  #   vars:
+  #     ssh_user: admin
+  #     jump_host: bastion.example.com

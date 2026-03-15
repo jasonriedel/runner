@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "runner"
+version = "2.0.0"
+description = "Modern parallel SSH execution across your fleet"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "asyncssh>=2.14",
+    "typer[all]>=0.12",
+    "rich>=13",
+    "pyyaml>=6",
+    "toml>=0.10",
+    "keyring>=24",
+]
+
+[project.scripts]
+runner = "runner.cli:app"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["runner*"]

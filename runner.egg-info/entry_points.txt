@@ -1,0 +1,2 @@
+[console_scripts]
+runner = runner.cli:app
